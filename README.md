@@ -1,4 +1,4 @@
-![ApanCode · Python 与电商工具](./tide.svg)
+![Python 与电商运营 · 购物车、订单包裹、销售增长与商品展示](./commerce.png)
 
 ### 你好，我是 ApanCode 👋
 
