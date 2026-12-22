@@ -16,8 +16,18 @@
 
 **后端服务**　`Python 3.12+`　`FastAPI`　`SQLAlchemy`　`MySQL 8.4`
 
-**智能体工作流**　`LangGraph`　`PostgreSQL 16`（保存工作流状态）
-
 **异步任务**　`Celery`　`Redis 7`
 
-**部署与追踪**　`Docker Compose`　`OpenTelemetry`
+**容器部署**　`Docker Compose`
+
+#### AI Agent 技术栈 · [查看源码 ↗](https://github.com/ApanCode/ecommerce-operation-assistant/tree/wyp/api/app/agents)
+
+| 环节 | 核心技术 | 在电商运营助手中的用途 |
+| --- | --- | --- |
+| 多智能体编排 | `LangGraph` · `StateGraph` | 串联商品诊断、创意策划和质检，根据质检结果决定是否返工 |
+| 模型接入 | `HTTPX` · `Chat Completions` | 调用大模型，获取 JSON 格式的运营建议 |
+| 结构化输出 | `Pydantic` | 校验商品诊断和创意方案的字段与类型 |
+| 工具调用 | `ToolGateway`（自研） | 按用户角色和风险等级检查工具调用权限 |
+| 人工审核 | `interrupt` · `Command(resume=…)` | 暂停工作流，收到人工审核结果后继续执行 |
+| 状态持久化 | `PostgresSaver` · `PostgreSQL 16` | 保存 LangGraph 检查点，支持从断点恢复 |
+| 追踪与评测 | `OpenTelemetry` · `pytest` | 追踪各节点执行过程，用固定用例验证工作流 |
